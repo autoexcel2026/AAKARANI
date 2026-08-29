@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>છોટાઉદેપુર નગરપાલિકા - મિલ્કત માપણી ફોર્મ</title>
+    <style>
+        :root {
+            --primary-color: #0f4c81;
+            --secondary-color: #f59e0b;
+            --bg-color: #f3f4f6;
+            --card-bg: #ffffff;
+            --text-color: #1f2937;
+            --border-color: #d1d5db;
+            --success-color: #10b981;
+            --danger-color: #ef4444;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-color); padding: 10px; }
+        .container { max-width: 650px; margin: 0 auto; }
+        
+        .header {
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-color), #1e3a8a);
+            color: white;
+            padding: 20px 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .header h1 { font-size: 22px; margin-bottom: 5px; }
+        .header h2 { font-size: 16px; opacity: 0.9; }
+
+        .section-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary-color);
+        }
+        .section-title {
+            font-size: 16px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            border-bottom: 2px solid #eff6ff;
+            padding-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; }
+        .form-control {
+            width: 100%; padding: 12px; border: 1px solid var(--border-color);
+            border-radius: 8px; font-size: 15px; outline: none; transition: all 0.3s;
+        }
+        .form-control:focus { border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.1); }
+        
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .radio-group { display: flex; gap: 15px; margin-top: 5px; }
+        .radio-item { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+        
+        .measurement-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        .measurement-table th, .measurement-table td { border: 1px solid var(--border-color); padding: 8px; text-align: center; font-size: 13px; }
+        .measurement-table th { background-color: #f3f4f6; }
+        .measurement-table input { width: 100%; padding: 6px; border: 1px solid var(--border-color); border-radius: 4px; text-align: center; }
+
+        .btn {
+            width: 100%; color: white; border: none; padding: 15px; border-radius: 8px;
+            font-size: 16px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: 0.2s;
+        }
+        .btn-submit { background: var(--primary-color); }
+        .btn-submit:hover { background: #1d4ed8; }
+        .btn-download { background: var(--success-color); margin-bottom: 10px; }
+        .btn-download:hover { background: #059669; }
+        .btn-clear { background: var(--danger-color); font-size: 13px; padding: 8px; width: auto; display: inline-block; }
+
+        /* એડમિન પેનલ સ્ટાઇલ */
+        .admin-box { background: #eef2f6; border-top: 4px solid var(--secondary-color); }
+        .status-badge {
+            background: #dbeafe; color: #1e40af; padding: 10px; border-radius: 8px;
+            text-align: center; font-weight: bold; margin-bottom: 15px; font-size: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- હેડર -->
+    <div class="header">
+        <h1>છોટાઉદેપુર નગરપાલિકા</h1>
+        <h2>મિલ્કત માપણી ફોર્મ સને. ૨૦૨૬-૨૭</h2>
+    </div>
+
+    <!-- મુખ્ય ફોર્મ -->
+    <form id="surveyForm" onsubmit="saveToLocalStorage(event)">
+        <!-- ૧. પ્રાથમિક વિગતો -->
+        <div class="section-card">
+            <div class="section-title">🏢 પ્રાથમિક વિગતો (ઑફિસ રેકોર્ડ)</div>
+            <div class="grid-2">
+                <div class="form-group"><label>ફોર્મ નંબર :</label><input type="text" class="form-control" name="form_no" required></div>
+                <div class="form-group"><label>સર્વે કર્યા તારીખ :</label><input type="date" class="form-control" name="survey_date" required></div>
+            </div>
+            <div class="grid-2">
+                <div class="form-group"><label>લોકેશન કોડ :</label><input type="text" class="form-control" name="location_code"></div>
+                <div class="form-group"><label>મોબાઇલ નં :</label><input type="tel" class="form-control" name="mobile_no" pattern="[0-9]{10}"></div>
+            </div>
+            <div class="form-group"><label>સર્વે કરનાર કર્મચારીનું નામ :</label><input type="text" class="form-control" name="surveyor_name" required></div>
+        </div>
+
+        <!-- ૨. મિલ્કત અને માલિકની વિગતો -->
+        <div class="section-card">
+            <div class="section-title">👤 મિલ્કત અને માલિકની વિગતો</div>
+            <div class="form-group"><label>(૧) માલિકનું નામ :</label><input type="text" class="form-control" name="owner_name" required></div>
+            <div class="form-group"><label>(૨) કબજેદારનું નામ :</label><input type="text" class="form-control" name="occupant_name"></div>
+            <div class="form-group"><label>(૪) મિલ્કતનું પુરૂ સરનામું :</label><input type="text" class="form-control" name="full_address" required></div>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>(૬) ભાડે આપેલ છે?</label>
+                    <div class="radio-group">
+                        <label class="radio-item"><input type="radio" name="is_rented" value="હા"> હા</label>
+                        <label class="radio-item"><input type="radio" name="is_rented" value="ના" checked> ના</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>(૭) મિલ્કત પ્રકાર :</label>
+                    <div class="radio-group">
+                        <label class="radio-item"><input type="radio" name="property_use" value="રહેણાંક" checked> રહેણાંક</label>
+                        <label class="radio-item"><input type="radio" name="property_use" value="બીન રહેણાંક"> બીન</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ૩. માપણી પત્રક -->
+        <div class="section-card">
+            <div class="section-title">📐 બાંધકામ ક્ષેત્રફળ (ચો.મી.)</div>
+            <table class="measurement-table">
+                <tr><th>ફ્લોર</th><th>લંબાઇ</th><th>પહોળાઇ</th><th>કુલ</th></tr>
+                <tr>
+                    <td>ગ્રાઉન્ડ</td>
+                    <td><input type="number" step="0.01" id="g_l" oninput="calcArea()"></td>
+                    <td><input type="number" step="0.01" id="g_w" oninput="calcArea()"></td>
+                    <td><input type="number" id="g_t" readonly name="ground_total"></td>
+                </tr>
+                <tr>
+                    <td>ફર્સ્ટ</td>
+                    <td><input type="number" step="0.01" id="f_l" oninput="calcArea()"></td>
+                    <td><input type="number" step="0.01" id="f_w" oninput="calcArea()"></td>
+                    <td><input type="number" id="f_t" readonly name="first_total"></td>
+                </tr>
+            </table>
+            <div class="form-group" style="margin-top: 15px;">
+                <label>બાંધકામનું કુલ ક્ષેત્રફળ (ચો.મી.) :</label>
+                <input type="number" class="form-control" id="grand_total" name="grand_total" readonly>
+            </div>
+        </div>
+
+        <!-- સબમિટ બટન -->
+        <div style="margin-bottom: 25px;">
+            <button type="submit" class="btn btn-submit">💾 ડેટા સેવ કરો (સબમિટ)</button>
+        </div>
+    </form>
+
+    <!-- ડેટા કલેક્શન અને ડાઉનલોડ મેનેજર (એડમિન પેનલ) -->
+    <div class="section-card admin-box">
+        <div class="section-title">📊 કર્મચારી ડેટા મેનેજર (ઓફલાઇન સ્ટોરેજ)</div>
+        <div class="status-badge" id="formCounter">📱 આ મોબાઇલમાં સેવ થયેલ કુલ ફોર્મ: 0</div>
+        <button onclick="downloadCSV()" class="btn btn-download">📥 સેવ થયેલો ડેટા Excel (CSV) માં ડાઉનલોડ કરો</button>
+        <p style="font-size: 12px; color: #666; margin-bottom: 10px; text-align: center;">નોંધ: ડેટા ડાઉનલોડ કર્યા પછી જ નીચેનું બટન દબાવવું.</p>
+        <div style="text-align: center;">
+            <button onclick="clearLocalStorage()" class="btn btn-clear">🗑️ સ્ટોરેજ ખાલી કરો (Clear Data)</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // લંબાઈ-પહોળાઈ ગુણાકારની ઓટોમેટીક ગણતરી
+    function calcArea() {
+        let gl = parseFloat(document.getElementById('g_l').value) || 0;
+        let gw = parseFloat(document.getElementById('g_w').value) || 0;
+        let gt = gl * gw;
+        document.getElementById('g_t').value = gt.toFixed(2);
+
+        let fl = parseFloat(document.getElementById('f_l').value) || 0;
+        let fw = parseFloat(document.getElementById('f_w').value) || 0;
+        let ft = fl * fw;
+        document.getElementById('f_t').value = ft.toFixed(2);
+
+        document.getElementById('grand_total').value = (gt + ft).toFixed(2);
+    }
+
+    // સ્ક્રીન લોડ થાય ત્યારે સેવ થયેલા ફોર્મની સંખ્યા બતાવવી
+    function updateCounter() {
+        let data = JSON.parse(localStorage.getItem('chhotaudepur_survey')) || [];
+        document.getElementById('formCounter').innerText = "📱 આ મોબાઇલમાં સેવ થયેલ કુલ ફોર્મ: " + data.length;
+    }
+
+    // LOCAL STORAGE માં ડેટા સેવ કરવો
+    function saveToLocalStorage(event) {
+        event.preventDefault();
+        
+        const formData = new FormData(event.target);
